@@ -284,6 +284,90 @@ function garden(canvas){
   button.append(flowers);grid.append(button);
   scene(flowers,true);
  }
+ // Two narrow, fixed canvases stay entirely outside the portfolio grid.
+ function flowerSnow(){
+  const sides=['left','right'].map(edge=>{
+   const el=document.createElement('canvas');
+   el.className='flower-snow '+edge;
+   el.setAttribute('aria-hidden','true');
+   document.body.append(el);
+   return {el,c:el.getContext('2d'),flakes:[],branches:[]};
+  });
+  const blooms=[0,1,2].map(type=>sprite(80,80,c=>{
+   for(let i=0;i<5;i++)petal(c,40,40,34,i*turn/5,palette[type],true);
+   c.fillStyle='#ffe8bb';c.beginPath();c.arc(40,40,4,0,turn);c.fill();
+  }));
+  let w,h,frame,last=0,t=0;
+  const intro=canvas.parentElement;
+  function fade(){
+   const rect=intro.getBoundingClientRect();
+   const opacity=Math.min(1,Math.max(0,(innerHeight-rect.bottom)/innerHeight*1.45));
+   for(const {el} of sides)el.style.opacity=opacity;
+  }
+  function layout(){
+   w=sides[0].el.clientWidth;h=sides[0].el.clientHeight;
+   const ratio=Math.min(devicePixelRatio||1,1.5);
+   seed=31824;
+   for(const {el,c,flakes,branches} of sides){
+    el.width=w*ratio;el.height=h*ratio;c.setTransform(ratio,0,0,ratio,0,0);
+    flakes.length=branches.length=0;
+    if(!w)continue;
+    const length=Math.min(w*1.12,h*.43,445);
+    for(let i=0;i<Math.ceil(w/25)+3;i++){
+     const u=rand()**1.6,span=length*(.48+.65*rand())*(1-.7*u);
+     branches.push({x:u*w,y:-span*(rand()*.35),span,phase:rand()*turn,
+      img:pick(sprays[pick([0,0,1,1,2])]),alpha:.3+.45*rand()});
+    }
+    for(let i=0;i<Math.min(190,Math.ceil(w*h/3600));i++){
+     const depth=rand(),type=pick([0,0,1,2,2]),flower=i%8===0;
+     const size=Math.min(w*.34,3+depth*depth*24)*(flower?1.38:1);
+     flakes.push({x:rand()*w,y:rand()*(h+80),depth,size,phase:rand()*turn,
+      speed:17+depth*38+rand()*12,spin:(rand()-.5)*1.8,
+      img:flower?blooms[type]:petals[type],flower});
+    }
+   }
+   fade();draw();update();
+  }
+  function draw(){
+   for(const {c,branches,flakes} of sides){
+    c.clearRect(0,0,w,h);
+    for(const a of branches){
+     c.save();c.translate(a.x,a.y);c.rotate(.058*sin(t*.62+a.phase));
+     c.globalAlpha=a.alpha;c.drawImage(a.img,-a.span*.21,0,a.span*.42,a.span);c.restore();
+    }
+    for(const a of flakes){
+     const y=(a.y+t*a.speed)%(h+80)-40;
+     const wind=sin(t*.45+y*.005)*.55+cos(t*.8+a.phase);
+     const x=a.x+wind*Math.min(w*.12,22)*(a.depth+.4);
+     const size=a.size,flip=.36+.64*Math.abs(cos(a.phase+t*(1+a.depth)));
+     c.save();c.translate(x,y);c.rotate(a.phase+t*a.spin);
+     c.globalAlpha=.24+.61*a.depth;
+     if(a.flower||a.depth<.25){
+      c.drawImage(lights[a.flower?1:2],-size*1.55,-size*1.55,size*3.1,size*3.1);
+     }
+     c.scale(a.flower ? .78+.22*flip : flip,1);
+     c.drawImage(a.img,-size/2,-size/2,size,size);
+     c.restore();
+    }
+   }
+  }
+  function tick(now){
+   frame=requestAnimationFrame(tick);
+   if(now-last<32)return;
+   t+=Math.min(.075,(now-last)/1000);last=now;draw();
+  }
+  function update(){
+   cancelAnimationFrame(frame);
+   if(w&&h&&!paused&&!document.hidden&&!dialog.open)frame=requestAnimationFrame(tick);
+  }
+  scenes.push(update);
+  new ResizeObserver(layout).observe(sides[0].el);
+  new MutationObserver(update).observe(dialog,{attributes:true,attributeFilter:['open']});
+  document.addEventListener('visibilitychange',update);
+  window.addEventListener('scroll',fade,{passive:true});
+  layout();
+ }
+ flowerSnow();
  control.hidden=false;
  control.onclick=()=>{paused=!paused;scenes.forEach(update)};
  reduce.addEventListener('change',()=>{paused=reduce.matches;scenes.forEach(update)});
