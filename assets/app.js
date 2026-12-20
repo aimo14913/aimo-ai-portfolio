@@ -323,9 +323,9 @@ function garden(canvas){
     const baseCount=Math.round(1.44*Math.min(45,Math.ceil(w*h/15300)));
     const total=Math.round(baseCount*1.5);
     for(let i=0;i<total;i++){
-     const depth=rand(),size=i%2===0 ? 3+depth*4 : 7+depth*6;
+     const depth=rand(),size=1.3*(i%2===0 ? 3+depth*4 : 7+depth*6);
      flakes.push({x:rand()*w,y:(i+rand())*(h+80)/total,depth,size,phase:rand()*turn,
-      speed:1.2*(2+depth*3.5+rand()),spin:(rand()-.5)*.36,img:pick(snowPetals)});
+      speed:1.56*(2+depth*3.5+rand()),spin:(rand()-.5)*.36,img:pick(snowPetals)});
     }
    }
    fade();draw();update();
