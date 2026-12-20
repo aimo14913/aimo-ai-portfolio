@@ -12,23 +12,39 @@ const player=dialog.querySelector('video');
 const music=document.querySelector('#music');
 const soundtrack=document.querySelector('#soundtrack');
 if(music && soundtrack){
- let enabled=false;
+ let enabled=true, waiting=false;
  soundtrack.volume=.42;
  const label=music.lastElementChild;
  function syncMusic(){
-  label.textContent=enabled?'關閉音樂':'開啟音樂';
+  label.textContent=enabled&&!waiting?'關閉音樂':'開啟音樂';
   if(!enabled || dialog.open || document.hidden){
    soundtrack.pause();
    return;
   }
+  waiting=false;
+  label.textContent='關閉音樂';
   soundtrack.play().catch(error=>{
+   if(error.name==='NotAllowedError' && enabled){
+    waiting=true;
+    label.textContent='開啟音樂';
+    return;
+   }
    if(error.name==='AbortError')return;
    enabled=false;
    label.textContent='重試音樂';
   });
  }
  music.hidden=false;
- music.onclick=()=>{enabled=!enabled;syncMusic()};
+ music.onclick=()=>{enabled=waiting||!enabled;syncMusic()};
+ function startOnInteraction(event){
+  if(!waiting || !enabled || !event.isTrusted || dialog.open)return;
+  if(event.target.closest('#music,[data-play],[data-photo]'))return;
+  if(event.type==='keydown' && (event.repeat || event.ctrlKey || event.metaKey || event.altKey))return;
+  syncMusic();
+ }
+ document.addEventListener('click',startOnInteraction);
+ document.addEventListener('keydown',startOnInteraction);
+ syncMusic();
  document.addEventListener('visibilitychange',syncMusic);
  new MutationObserver(syncMusic).observe(dialog,{attributes:true,attributeFilter:['open']});
 }
