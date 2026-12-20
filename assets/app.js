@@ -9,6 +9,29 @@ document.addEventListener('click',event=>{
 dialog.querySelector('button').onclick=()=>dialog.close();
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
 const player=dialog.querySelector('video');
+const music=document.querySelector('#music');
+const soundtrack=document.querySelector('#soundtrack');
+if(music && soundtrack){
+ let enabled=false;
+ soundtrack.volume=.42;
+ const label=music.lastElementChild;
+ function syncMusic(){
+  label.textContent=enabled?'關閉音樂':'開啟音樂';
+  if(!enabled || dialog.open || document.hidden){
+   soundtrack.pause();
+   return;
+  }
+  soundtrack.play().catch(error=>{
+   if(error.name==='AbortError')return;
+   enabled=false;
+   label.textContent='重試音樂';
+  });
+ }
+ music.hidden=false;
+ music.onclick=()=>{enabled=!enabled;syncMusic()};
+ document.addEventListener('visibilitychange',syncMusic);
+ new MutationObserver(syncMusic).observe(dialog,{attributes:true,attributeFilter:['open']});
+}
 document.addEventListener('click',event=>{
  const link=event.target.closest('[data-play]');
  if(!link||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
@@ -28,7 +51,9 @@ dialog.addEventListener('close',()=>{
  player.hidden=true;
  dialog.querySelector('img').hidden=false;
 });
-document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),true);
+document.addEventListener('play',e=>{
+ if(e.target instanceof HTMLVideoElement)document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()});
+},true);
 if(location.protocol==='file:')for(const a of document.querySelectorAll('a[href^="/manage"]'))a.href='http://127.0.0.1:4173'+a.getAttribute('href');
 function fitVideo(video){
  video.classList.toggle('portrait-video',video.videoHeight>video.videoWidth);
