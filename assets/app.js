@@ -320,7 +320,7 @@ function garden(canvas){
      branches.push({x:u*w,y:-span*.08,span,phase:rand()*turn,
       img:pick(sprays[pick([0,1,2])]),alpha:.14+.17*rand()});
     }
-    const total=Math.min(45,Math.ceil(w*h/15300));
+    const total=Math.round(1.44*Math.min(45,Math.ceil(w*h/15300)));
     for(let i=0;i<total;i++){
      const depth=rand(),size=3+depth*depth*10;
      flakes.push({x:rand()*w,y:(i+rand())*(h+80)/total,depth,size,phase:rand()*turn,
