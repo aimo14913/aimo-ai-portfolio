@@ -15,6 +15,17 @@ if(music && soundtrack){
  let enabled=true, waiting=false;
  soundtrack.autoplay=false;
  const label=music.lastElementChild;
+ const entry=document.querySelector('#go');
+ const prompt=document.createElement('span');
+ prompt.textContent='♫ 播放音樂並看作品';
+ function showEntry(show){
+  music.hidden=show;
+  entry.classList.toggle('music-entry',show);
+  entry.setAttribute('aria-label',show?'播放音樂並看作品':'觀看精選影片');
+  if(show)entry.prepend(prompt);
+  else prompt.remove();
+ }
+ soundtrack.addEventListener('playing',()=>showEntry(false));
  function syncMusic(){
   label.textContent=enabled&&!waiting?'關閉音樂':'開啟音樂';
   if(!enabled || dialog.open || document.hidden){
@@ -26,11 +37,13 @@ if(music && soundtrack){
   soundtrack.play().catch(error=>{
    if(error.name==='NotAllowedError' && enabled){
     waiting=true;
+    showEntry(true);
     label.textContent='開啟音樂';
     return;
    }
    if(error.name==='AbortError')return;
    enabled=false;
+   showEntry(false);
    label.textContent='重試音樂';
   });
  }
@@ -41,6 +54,7 @@ if(music && soundtrack){
   if(event.type==='pointerdown' && (event.pointerType!=='mouse' || event.button!==0))return;
   if(event.type==='pointerup' && event.pointerType==='mouse')return;
   if(event.target.closest('#music,[data-play],[data-photo]'))return;
+  if(event.type!=='click' && event.target.closest('#go'))return;
   if(event.type==='keydown' && (event.repeat || event.ctrlKey || event.metaKey || event.altKey))return;
   syncMusic();
  }

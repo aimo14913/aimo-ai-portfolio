@@ -94,6 +94,8 @@ h1 strong{font:400 1.34em/.98 "Times New Roman",serif;letter-spacing:-.055em;mar
 .bio p{color:var(--cream);font-size:clamp(14px,1.48vw,18px);letter-spacing:.045em}
 .bio i{display:inline-block;height:.8em;border-left:1px solid #f5efe270;margin:0 .6em}
 #go{display:grid;place-items:center;margin:26px auto 0;width:48px;height:48px;border-radius:50%;border:1px solid #f5efe2aa;color:var(--cream);transition:background .25s,color .25s}
+#go.music-entry{display:flex;align-items:center;justify-content:center;gap:10px;width:fit-content;padding:0 18px;border-radius:28px;background:#efdcff;color:#281532;text-shadow:none;font-size:15px;font-weight:600}
+#go.music-entry svg{width:17px}
 #go:hover,#go:focus-visible{background:var(--cream);color:#151510}
 @media(max-width:800px){
  .mark{font-size:28px}.mark img{width:31px;height:31px}
