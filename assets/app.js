@@ -321,7 +321,7 @@ function garden(canvas){
       img:pick(sprays[pick([0,1,2])]),alpha:.14+.17*rand()});
     }
     const baseCount=Math.round(1.44*Math.min(45,Math.ceil(w*h/15300)));
-    const total=Math.round(baseCount*1.5);
+    const total=Math.round(baseCount*1.95);
     for(let i=0;i<total;i++){
      const depth=rand(),size=1.3*(i%2===0 ? 3+depth*4 : 7+depth*6);
      flakes.push({x:rand()*w,y:(i+rand())*(h+80)/total,depth,size,phase:rand()*turn,
@@ -343,7 +343,7 @@ function garden(canvas){
      const x=a.x+wind*Math.min(w*.1,15)*(a.depth+.4);
      const size=a.size,flip=.56+.44*Math.abs(cos(a.phase+t*(.28+.21*a.depth)));
      c.save();c.translate(x,y);c.rotate(a.phase+t*a.spin);
-     c.globalAlpha=.15+.2*a.depth;
+     c.globalAlpha=.15+.35*a.depth;
      c.scale(flip,1);
      c.drawImage(a.img,-size/2,-size/2,size,size);
      c.restore();
