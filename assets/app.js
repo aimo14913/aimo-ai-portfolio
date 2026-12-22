@@ -334,9 +334,10 @@ function garden(canvas){
  const grid=document.querySelector('#films .gallery');
  let tail=0;
  for(const card of grid.children)tail=card.matches('article')?tail+1:0;
- if(tail%3===1){
+ if(tail%3){
   const button=document.createElement('button');
   button.type='button';button.className='wisteria';
+  button.style.gridColumn=(tail%3+1)+' / -1';
   button.setAttribute('aria-label','點擊讓紫藤花瓣飛舞');
   const flowers=document.createElement('canvas');
   flowers.setAttribute('aria-hidden','true');
