@@ -131,3 +131,5 @@ h1 strong{font:400 1.34em/.98 "Times New Roman",serif;letter-spacing:-.055em;mar
 .flower-snow.left{left:0}
 .flower-snow.right{right:0;transform:scaleX(-1)}
 @media(max-width:680px){.flower-snow{display:none}}
+#panda-ep02 .poster img{aspect-ratio:1080/608;object-fit:contain}
+#panda-ep02 .poster span{width:clamp(18px,2.5vw,32px);height:auto;aspect-ratio:1;margin:4%;font-size:clamp(9px,1vw,13px)}
