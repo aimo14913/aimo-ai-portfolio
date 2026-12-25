@@ -333,7 +333,8 @@ function garden(canvas){
  // Fill only a lone last card's empty columns. Never move an article or a group.
  const grid=document.querySelector('#films .gallery');
  let tail=0;
- for(const card of grid.children)tail=card.matches('article')?tail+1:0;
+ const lastCard=grid.querySelector(':scope > article:last-of-type');
+ for(let card=lastCard;card?.matches('article');card=card.previousElementSibling)tail++;
  if(tail%3){
   const button=document.createElement('button');
   button.type='button';button.className='wisteria';
@@ -341,7 +342,7 @@ function garden(canvas){
   button.setAttribute('aria-label','點擊讓紫藤花瓣飛舞');
   const flowers=document.createElement('canvas');
   flowers.setAttribute('aria-hidden','true');
-  button.append(flowers);grid.append(button);
+  button.append(flowers);lastCard.after(button);
   scene(flowers,true);
  }
  // Two narrow, fixed canvases stay entirely outside the portfolio grid.

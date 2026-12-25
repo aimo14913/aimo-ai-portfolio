@@ -113,8 +113,10 @@ h1 strong{font:400 1.34em/.98 "Times New Roman",serif;letter-spacing:-.055em;mar
  #go{margin-top:21px;width:43px;height:43px}
  #motion{bottom:18px;width:30px;height:30px}
 }
-#pawn-e01g01 .poster img{object-fit:contain}
-#pawn-e01g01 .poster span{place-self:end start;margin:0 0 2% 1%;width:clamp(16px,3vw,36px);height:auto;aspect-ratio:1;font-size:clamp(8px,1.2vw,14px)}
+:is(#pawn-e01g01,#dual-heroine) .poster img{object-fit:contain}
+:is(#pawn-e01g01,#dual-heroine) .poster span{place-self:end start;margin:0 0 2% 1%;width:clamp(16px,3vw,36px);height:auto;aspect-ratio:1;font-size:clamp(8px,1.2vw,14px)}
+#panda-ep02 .poster img{aspect-ratio:1080/608;object-fit:contain}
+#panda-ep02 .poster span{width:clamp(18px,2.5vw,32px);height:auto;aspect-ratio:1;margin:4%;font-size:clamp(9px,1vw,13px)}
 .wisteria{
  grid-column:2/-1;align-self:stretch;position:relative;
  border:0;padding:0;background:radial-gradient(ellipse at 50% 20%,#31174170,transparent 72%);
@@ -131,5 +133,3 @@ h1 strong{font:400 1.34em/.98 "Times New Roman",serif;letter-spacing:-.055em;mar
 .flower-snow.left{left:0}
 .flower-snow.right{right:0;transform:scaleX(-1)}
 @media(max-width:680px){.flower-snow{display:none}}
-#panda-ep02 .poster img{aspect-ratio:1080/608;object-fit:contain}
-#panda-ep02 .poster span{width:clamp(18px,2.5vw,32px);height:auto;aspect-ratio:1;margin:4%;font-size:clamp(9px,1vw,13px)}
